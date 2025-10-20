@@ -1,0 +1,20 @@
+
+stages:
+  generate:
+    cmd: python -m src.data
+    outs:
+      - data/raw.csv
+  featurize:
+    cmd: python -m src.features
+    deps:
+      - data/raw.csv
+    outs:
+      - data/train.csv
+      - data/test.csv
+  train:
+    cmd: python -m src.train
+    deps:
+      - data/train.csv
+      - data/test.csv
+    outs:
+      - models/model.joblib
